@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Experiência Malta 2027 · Oficina de Turismo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold:   #C9A84C;
+      --dark:   #0D1B2A;
+      --navy:   #1B2A4A;
+      --light:  #F8F6F2;
+      --green:  #2E7D52;
+      --red:    #C62828;
+      --azure:  #1565C0;
+      --malta:  #CF2B36;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ══ NAV ══ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      background: rgba(13,27,42,0.97);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 32px;
+      box-shadow: 0 2px 24px rgba(0,0,0,.5);
+    }
+
+    nav img { height: 42px; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 26px;
+    }
+
+    nav ul li a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .5px;
+      transition: color .3s;
+    }
+
+    nav ul li a:hover { color: var(--gold); }
+
+    /* ══ HERO ══ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 110px 20px 70px;
+      background:
+        linear-gradient(rgba(0,0,0,.55), rgba(13,27,42,.75)),
+        url('https://images.unsplash.com/photo-1669294841689-0ceb34ad40c1?w=1800&q=90')
+        center/cover no-repeat;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.4) 100%);
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    .hero-logo {
+      width: 180px;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 3px 14px rgba(0,0,0,.8));
+    }
+
+    .novidade-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--malta);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 24px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(207,43,54,.6); }
+      50%      { box-shadow: 0 0 0 14px rgba(207,43,54,0); }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      letter-spacing: 4px;
+      text-shadow: 0 4px 20px rgba(0,0,0,.6);
+      line-height: 1.1;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero .subtitle {
+      font-size: clamp(.9rem, 2.2vw, 1.2rem);
+      font-weight: 300;
+      margin-top: 14px;
+      color: #e0d5c0;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero .lancamento {
+      margin-top: 20px;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .hero .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,.13);
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      padding: 9px 22px;
+      font-size: .84rem;
+      backdrop-filter: blur(6px);
+      font-weight: 500;
+    }
+
+    .scroll-hint {
+      margin-top: 50px;
+      font-size: .8rem;
+      opacity: .65;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(10px); }
+    }
+
+    /* ══ COUNTDOWN ══ */
+    .countdown-section {
+      background: var(--dark);
+      padding: 60px 20px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .countdown-section p.sup {
+      font-size: .78rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .countdown-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 3vw, 1.75rem);
+      margin-bottom: 32px;
+      color: #fff;
+    }
+
+    .countdown-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cbox {
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px 28px;
+      min-width: 100px;
+      backdrop-filter: blur(6px);
+    }
+
+    .cbox .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      font-weight: 700;
+      display: block;
+      line-height: 1;
+    }
+
+    .cbox .lbl {
+      font-size: .7rem;
+      color: #aaa;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* ══ SECTIONS ══ */
+    section { padding: 88px 20px; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .section-title span {
+      font-size: .76rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--dark);
+    }
+
+    .section-title.light h2  { color: #fff; }
+    .section-title.light span { color: var(--gold); }
+
+    .section-title .line {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 14px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ══ TEASER CARDS ══ */
+    .teaser-section { background: #fff; }
+
+    .malta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .malta-card {
+      background: var(--light);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 4px 24px rgba(0,0,0,.07);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .malta-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.13);
+    }
+
+    .malta-card .icon { font-size: 2.8rem; margin-bottom: 16px; display: block; }
+    .malta-card h3 { font-size: 1.05rem; color: var(--dark); font-weight: 600; margin-bottom: 10px; }
+    .malta-card p  { font-size: .84rem; color: #555; line-height: 1.75; }
+
+    /* ══ SOBRE MALTA ══ */
+    .sobre-malta {
+      background: linear-gradient(160deg, var(--dark) 0%, var(--navy) 100%);
+    }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 26px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .sobre-card {
+      background: rgba(255,255,255,.06);
+      border-radius: 18px;
+      padding: 30px 26px;
+      border-left: 3px solid var(--gold);
+      transition: background .3s;
+      color: #fff;
+    }
+
+    .sobre-card:hover { background: rgba(255,255,255,.10); }
+
+    .sobre-card .icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .sobre-card h3 { color: var(--gold); font-size: .93rem; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+    .sobre-card p  { font-size: .84rem; color: #ccc; line-height: 1.78; }
+
+    /* ══ IDIOMAS ══ */
+    .idiomas-section { background: var(--light); }
+
+    .idiomas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .idioma-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      border-bottom: 4px solid var(--gold);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .idioma-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 34px rgba(0,0,0,.12);
+    }
+
+    .idioma-card .flag { font-size: 2.4rem; margin-bottom: 12px; display: block; }
+    .idioma-card h3 { font-size: .95rem; color: var(--dark); font-weight: 700; margin-bottom: 8px; }
+    .idioma-card p  { font-size: .8rem; color: #666; line-height: 1.6; }
+
+    .nivel-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--dark);
+      color: var(--gold);
+      font-size: .7rem;
+      font-weight: 600;
+      padding: 3px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* ══ EXPERIÊNCIAS ══ */
+    .esperar-section {
+      background: linear-gradient(160deg, #0a2340 0%, var(--navy) 100%);
+    }
+
+    .esperar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .esperar-card {
+      background: rgba(255,255,255,.06);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      border-top: 3px solid var(--gold);
+      color: #fff;
+      transition: background .3s;
+    }
+
+    .esperar-card:hover { background: rgba(255,255,255,.10); }
+
+    .esperar-card .icon { font-size: 2.6rem; margin-bottom: 14px; display: block; }
+    .esperar-card h3 { color: var(--gold); font-size: .95rem; font-weight: 600; margin-bottom: 10px; }
+    .esperar-card p  { font-size: .83rem; color: #ccc; line-height: 1.75; }
+
+    /* ══ ESSENCIAIS ══ */
+    .essentials { background: #fff; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 22px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .info-card {
+      background: var(--light);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,.07);
+      border-top: 4px solid var(--gold);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 14px 34px rgba(0,0,0,.12);
+    }
+
+    .info-card .icon { font-size: 2.5rem; margin-bottom: 14px; }
+    .info-card h3 { color: var(--dark); margin-bottom: 10px; font-size: 1rem; font-weight: 600; }
+    .info-card p  { font-size: .84rem; color: #555; line-height: 1.7; }
+
+    /* ══ PRÉ-INSCRIÇÃO ══ */
+    .pre-inscricao {
+      background: linear-gradient(135deg, var(--malta) 0%, #8B0000 100%);
+      padding: 100px 20px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .pre-inscricao h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 14px;
+      text-shadow: 0 2px 10px rgba(0,0,0,.3);
+    }
+
+    .pre-inscricao .sub {
+      font-size: clamp(.88rem, 2vw, 1.05rem);
+      color: rgba(255,255,255,.85);
+      margin-bottom: 10px;
+      font-weight: 300;
+    }
+
+    .pre-inscricao .highlight {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 20px auto 36px;
+      display: block;
+      max-width: 700px;
+      line-height: 1.8;
+    }
+
+    .pre-inscricao .aviso {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 50px;
+      padding: 10px 26px;
+      font-size: .82rem;
+      margin-bottom: 40px;
+      backdrop-filter: blur(6px);
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      padding: 15px 34px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: .93rem;
+      letter-spacing: .5px;
+      transition: opacity .3s, transform .3s;
+    }
+
+    .cta-btn:hover { opacity: .88; transform: translateY(-3px); }
+    .cta-btn.whatsapp { background: #25D366; color: #fff; }
+    .cta-btn.email    { background: var(--gold); color: var(--dark); }
+    .cta-btn.insta    {
+      background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+      color: #fff;
+    }
+
+    /* ══ FOOTER ══ */
+    footer {
+      background: #060d16;
+      color: #666;
+      text-align: center;
+      padding: 44px 20px;
+      font-size: .8rem;
+    }
+
+    footer img {
+      height: 50px;
+      margin-bottom: 16px;
+      filter: brightness(0) invert(1) opacity(.45);
+    }
+
+    footer p { margin-bottom: 6px; line-height: 1.7; }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      nav { padding: 10px 18px; }
+      .cbox { min-width: 74px; padding: 16px 18px; }
+      .cbox .num { font-size: 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.1rem; }
+      .badge { padding: 8px 14px; font-size: .78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <img src="Logo_fundo_transparente.png" alt="Oficina de Turismo"/>
+  <ul>
+    <li><a href="#porque">Por que Malta?</a></li>
+    <li><a href="#sobre">Sobre Malta</a></li>
+    <li><a href="#idiomas">Idiomas</a></li>
+    <li><a href="#experiencias">Experiências</a></li>
+    <li><a href="#essenciais">Essenciais</a></li>
+    <li><a href="#inscricao">Pré-inscrição</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <img class="hero-logo" src="Logo_fundo_transparente.png" alt="Oficina de Turismo"/>
+
+  <div class="novidade-badge">
+    🔴 &nbsp; Novidade · Em Breve
+  </div>
+
+  <h1>Experiência <span>Malta</span></h1>
+  <p class="subtitle">Idiomas · Cultura · Imersão Total no Mediterrâneo</p>
+  <p class="lancamento">🗓 Lançamento Oficial · EM BREVE</p>
+
+  <div class="badges">
+    <span class="badge">🏛 Valletta · Patrimônio Unesco</span>
+    <span class="badge">🌊 Grand Harbour</span>
+    <span class="badge">🗣 Inglês Europeu</span>
+    <span class="badge">🏰 7.000 Anos de História</span>
+    <span class="badge">☀️ 300 dias de sol/ano</span>
+  </div>
+
+  <p class="scroll-hint">↓ Descubra o que vem por aí</p>
+</section>
+
+<!-- ══════════ COUNTDOWN ══════════ -->
+<section class="countdown-section">
+  <p class="sup">⏳ Contagem regressiva para o lançamento</p>
+  <h3>Faltam apenas alguns meses para você descobrir Malta!</h3>
+  <div class="countdown-boxes">
+    <div class="cbox">
+      <span class="num" id="cd-months">--</span>
+      <span class="lbl">Meses</span>
+    </div>
+    <div class="cbox">
+      <span class="num" id="cd-days">--</span>
+      <span class="lbl">Dias</span>
+    </div>
+    <div class="cbox">
+      <span class="num" id="cd-hours">--</span>
+      <span class="lbl">Horas</span>
+    </div>
+    <div class="cbox">
+      <span class="num" id="cd-minutes">--</span>
+      <span class="lbl">Minutos</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ POR QUE MALTA ══════════ -->
+<section class="teaser-section" id="porque">
+  <div class="section-title">
+    <span>A escolha mais inusitada e incrível</span>
+    <h2>Por que Malta vai mudar sua visão de mundo?</h2>
+    <div class="line"></div>
+  </div>
+  <div class="malta-grid">
+
+    <div class="malta-card">
+      <span class="icon">🌍</span>
+      <h3>O Menor País da UE</h3>
+      <p>Com apenas 316 km², Malta concentra mais história, cultura e beleza natural do que países 100 vezes maiores. Uma joia escondida no coração do Mediterrâneo.</p>
+    </div>
+
+    <div class="malta-card">
+      <span class="icon">🗣️</span>
+      <h3>Inglês como Idioma Oficial</h3>
+      <p>Malta é um dos únicos países da Europa onde o inglês é idioma oficial. A imersão linguística acontece de forma natural, 24 horas por dia, dentro e fora da sala de aula.</p>
+    </div>
+
+    <div class="malta-card">
+      <span class="icon">🏛️</span>
+      <h3>7.000 Anos de História</h3>
+      <p>Templos neolíticos mais antigos que Stonehenge, cavaleiros medievais, arquitetura barroca e muralhas imponentes. Malta é um museu vivo ao ar livre.</p>
+    </div>
+
+    <div class="malta-card">
+      <span class="icon">🌊</span>
+      <h3>Mar Mediterrâneo Cristalino</h3>
+      <p>Praias de águas turquesa, enseadas escondidas e mergulho em naufrágios históricos. O Mediterrâneo em sua forma mais pura e acessível.</p>
+    </div>
+
+    <div class="malta-card">
+      <span class="icon">✈️</span>
+      <h3>Porta de Entrada da Europa</h3>
+      <p>De Malta você pode facilmente explorar Sicília, Roma, Barcelona e toda a Europa. Uma base estratégica perfeita para quem quer viver o Velho Continente.</p>
+    </div>
+
+    <div class="malta-card">
+      <span class="icon">🤝</span>
+      <h3>Destino Seguro e Acolhedor</h3>
+      <p>Um dos países mais seguros do mundo segundo o Global Peace Index, com povo hospitaleiro, gastronomia incrível e qualidade de vida que encanta qualquer visitante.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ SOBRE MALTA ══════════ -->
+<section class="sobre-malta" id="sobre">
+  <div class="section-title light">
+    <span>Conheça o destino</span>
+    <h2>Malta em Números e Curiosidades</h2>
+    <div class="line"></div>
+  </div>
+  <div class="sobre-grid">
+
+    <div class="sobre-card">
+      <span class="icon">☀️</span>
+      <h3>Clima Perfeito em Abril</h3>
+      <p>Mais de <strong>300 dias de sol por ano</strong>. Em abril, espere temperaturas entre <strong>18°C e 24°C</strong> — o clima ideal para explorar, aprender e curtir o Mediterrâneo sem o calor intenso do verão.</p>
+    </div>
+
+    <div class="sobre-card">
+      <span class="icon">🏰</span>
+      <h3>Valletta — Capital da Cultura</h3>
+      <p>Eleita <strong>Capital Europeia da Cultura</strong> e Patrimônio Mundial da Unesco. Construída inteiramente por cavaleiros medievais com ruas, palácios e igrejas barrocas que parecem cenários de cinema.</p>
+    </div>
+
+    <div class="sobre-card">
+      <span class="icon">🎬</span>
+      <h3>Cenário de Hollywood</h3>
+      <p><em>Game of Thrones</em>, <em>Gladiador</em>, <em>Troia</em> e dezenas de outras produções foram filmadas em Malta. Você vai reconhecer cada esquina e se sentir dentro de um épico de cinema.</p>
+    </div>
+
+    <div class="sobre-card">
+      <span class="icon">🍷</span>
+      <h3>Gastronomia Mediterrânea</h3>
+      <p>Fusão única de influências italianas, árabes, britânicas e sicilianas. Frutos do mar fresquíssimos, <em>pastizzi</em> (pastelzinhos típicos) e vinhos locais que encantam o paladar.</p>
+    </div>
+
+    <div class="sobre-card">
+      <span class="icon">🤿</span>
+      <h3>Paraíso para Mergulhadores</h3>
+      <p>Considerada um dos <strong>10 melhores destinos de mergulho do mundo</strong>. Águas cristalinas, cavernas submarinas e naufrágios históricos a poucos metros da superfície.</p>
+    </div>
+
+    <div class="sobre-card">
+      <span class="icon">🚢</span>
+      <h3>A Blue Lagoon de Comino</h3>
+      <p>A Lagoa Azul da ilha de Comino é uma das paisagens mais fotografadas da Europa — águas de azul impossível cercadas por falésias brancas. Um espetáculo que precisa ser visto com seus próprios olhos.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ IDIOMAS ══════════ -->
+<section class="idiomas-section" id="idiomas">
+  <div class="section-title">
+    <span>Aprender nunca foi tão prazeroso</span>
+    <h2>Imersão em Idiomas em Malta</h2>
+    <div class="line"></div>
+  </div>
+  <div class="idiomas-grid">
+
+    <div class="idioma-card">
+      <span class="flag">🇬🇧</span>
+      <h3>Inglês Europeu</h3>
+      <p>Idioma oficial de Malta. Imersão total 24h, dentro e fora da sala de aula, com sotaque europeu autêntico.</p>
+      <span class="nivel-badge">Todos os Níveis</span>
+    </div>
+
+    <div class="idioma-card">
+      <span class="flag">🇲🇹</span>
+      <h3>Maltês</h3>
+      <p>Língua única no mundo — mistura fascinante de árabe, italiano e inglês. Uma experiência linguística impossível de ter em outro lugar.</p>
+      <span class="nivel-badge">Básico Cultural</span>
+    </div>
+
+    <div class="idioma-card">
+      <span class="flag">🇮🇹</span>
+      <h3>Italiano</h3>
+      <p>Pela proximidade com a Sicília e forte influência italiana, Malta é o lugar ideal para praticar o italiano de forma natural.</p>
+      <span class="nivel-badge">Intermediário</span>
+    </div>
+
+    <div class="idioma-card">
+      <span class="flag">💼</span>
+      <h3>Inglês para Negócios</h3>
+      <p>Malta é um hub financeiro europeu em crescimento. Aprenda inglês corporativo em um ambiente internacional real e multicultural.</p>
+      <span class="nivel-badge">Avançado</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ EXPERIÊNCIAS ══════════ -->
+<section class="esperar-section" id="experiencias">
+  <div class="section-title light">
+    <span>Uma prévia do que vem por aí</span>
+    <h2>O que você vai viver em Malta</h2>
+    <div class="line"></div>
+  </div>
+  <div class="esperar-grid">
+
+    <div class="esperar-card">
+      <span class="icon">🏫</span>
+      <h3>Escola de Idiomas Certificada</h3>
+      <p>Aulas em escolas reconhecidas internacionalmente, com certificação europeia e professores nativos em turmas multiculturais de todo o mundo.</p>
+    </div>
+
+    <div class="esperar-card">
+      <span class="icon">🏠</span>
+      <h3>Hospedagem</h3>
+      <p>Em Hoteis — cada opção é uma forma diferente de viver Malta de dentro para fora.</p>
+    </div>
+
+    <div class="esperar-card">
+      <span class="icon">🚌</span>
+      <h3>Passeios Culturais Opcionais Guiados</h3>
+      <p>Valletta, Mdina (cidade medieval silenciosa), Three Cities, Blue Lagoon e muito mais — tudo integrado à sua experiência de aprendizado.</p>
+    </div>
+
+    <div class="esperar-card">
+      <span class="icon">🌅</span>
+      <h3>Tardes Livres no Mediterrâneo</h3>
+      <p>Após as aulas, o Mediterrâneo te espera. Praias, cafés históricos, mercados locais e a vida social vibrante de Malta fazem parte do seu aprendizado.</p>
+    </div>
+
+    <div class="esperar-card">
+      <span class="icon">🤝</span>
+      <h3>Amizades do Mundo Todo</h3>
+      <p>Malta recebe estudantes de mais de 60 países. Você vai aprender inglês e fazer amigos para a vida toda, de todos os cantos do planeta.</p>
+    </div>
+
+    <div class="esperar-card">
+      <span class="icon">📜</span>
+      <h3>Certificado Internacional</h3>
+      <p>Ao final do programa você recebe um certificado Internacional — um diferencial poderoso para seu currículo e sua carreira.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ ESSENCIAIS ══════════ -->
+<section class="essentials" id="essenciais">
+  <div class="section-title">
+    <span>O que já sabemos</span>
+    <h2>Informações Iniciais</h2>
+    <div class="line"></div>
+  </div>
+  <div class="info-grid">
+
+    <div class="info-card">
+      <div class="icon">🗓️</div>
+      <h3>Previsão de Lançamento</h3>
+      <p>O pacote será lançado oficialmente  <strong>Em Breve</strong>. Faça sua pré-inscrição agora e seja o primeiro a saber de todos os detalhes!</p>
+    </div>
+
+     <div class="info-card">
+      <div class="icon">💉</div>
+      <h3>Vacinas</h3>
+      <p><strong>Não há vacinas obrigatórias</strong> para viajar a Malta. Recomenda-se manter as vacinas de rotina atualizadas.</p>
+    </div>
+
+    <div class="info-card">
+      <div class="icon">🪪</div>
+      <h3>Passaporte</h3>
+      <p><strong>Passaporte válido obrigatório</strong> para brasileiros. Recomendamos iniciar o processo com no mínimo <strong>6 meses</strong> de antecedência.</p>
+    </div>
+
+    <div class="info-card">
+      <div class="icon">💶</div>
+      <h3>Moeda · Euro €</h3>
+      <p>Malta utiliza o <strong>Euro (€)</strong>. Uma das economias mais estáveis da União Europeia, com custo de vida acessível para os padrões europeus.</p>
+    </div>
+
+    <div class="info-card">
+      <div class="icon">🛡️</div>
+      <h3>Segurança</h3>
+      <p>Malta está entre os <strong>países mais seguros da Europa e do mundo</strong> segundo o Global Peace Index. Ideal para viagem solo, em casal ou em grupo.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ PRÉ-INSCRIÇÃO ══════════ -->
+<section class="pre-inscricao" id="inscricao">
+  <h2>🔴 Seja o Primeiro a Saber!</h2>
+  <p class="sub">Lançamento oficial <strong>Em Breve</strong></p>
+  <p class="sub">Faça sua pré-inscrição agora e garanta:</p>
+  <span class="highlight">
+    ✨ Condições exclusivas &nbsp;&nbsp;·&nbsp;&nbsp;
+    📲 Informações em primeira mão &nbsp;&nbsp;·&nbsp;&nbsp;
+    🎯 Prioridade total na reserva de vagas
+  </span>
+
+  <div class="aviso">
+    ⚠️ &nbsp; O interesse já é enorme — vagas serão limitadas!
+  </div>
+
+  <div class="cta-buttons">
+    <a class="cta-btn whatsapp"
+       href="https://wa.me/5535988445517?text=Ol%C3%A1%21+Quero+fazer+minha+pr%C3%A9-inscri%C3%A7%C3%A3o+na+Experi%C3%AAncia+Malta+2027+%F0%9F%87%B2%F0%9F%87%B9"
+       target="_blank">
+      💬 Pré-inscrição via WhatsApp
+    </a>
+    <a class="cta-btn email"
+       href="mailto:oficinadeturismo@oficinatur.com.br?subject=Pr%C3%A9-inscri%C3%A7%C3%A3o%20Experi%C3%AAncia%20Malta%202027"
+       target="_blank">
+      📧 Pré-inscrição via E-mail
+    </a>
+    <a class="cta-btn insta"
+       href="https://instagram.com/oficinadeturismo"
+       target="_blank">
+      📸 Siga @oficinadeturismo
+    </a>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <img src="Logo_fundo_transparente.png" alt="Oficina de Turismo"/>
+  <p>
+    📱 <a href="tel:+5535988445517">(35) 98844-5517</a>
+    &nbsp;·&nbsp;
+    📧 <a href="mailto:oficinadeturismo@oficinatur.com.br">oficinadeturismo@oficinatur.com.br</a>
+    &nbsp;·&nbsp;
+    📸 <a href="https://instagram.com/oficinadeturismo" target="_blank">@oficinadeturismo</a>
+  </p>
+  <p style="margin-top:12px;">© 2027 Oficina de Turismo · Todos os direitos reservados.</p>
+  <p style="margin-top:6px; color:#444;">Informações preliminares sujeitas a alteração. Detalhes completos serão divulgados no lançamento oficial.</p>
+</footer>
+
+<!-- ══════════ COUNTDOWN SCRIPT ══════════ -->
+<script>
+  function updateCountdown() {
+    const launch = new Date('2027-04-01T00:00:00');
+    const now    = new Date();
+    const diff   = launch - now;
+
+    if (diff <= 0) {
+      document.getElementById('cd-months').textContent  = '00';
+      document.getElementById('cd-days').textContent    = '00';
+      document.getElementById('cd-hours').textContent   = '00';
+      document.getElementById('cd-minutes').textContent = '00';
+      return;
+    }
+
+    const totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const months    = Math.floor(totalDays / 30);
+    const days      = totalDays % 30;
+    const hours     = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes   = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById('cd-months').textContent  = String(months).padStart(2,'0');
+    document.getElementById('cd-days').textContent    = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent   = String(hours).padStart(2,'0');
+    document.getElementById('cd-minutes').textContent = String(minutes).padStart(2,'0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+</script>
+
+</body>
+</html>
